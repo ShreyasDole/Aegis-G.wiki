@@ -14,5 +14,5 @@
 
 ## Project links
 - Repository: **[https://github.com/ShreyasDole/Aegis-G](https://github.com/ShreyasDole/Aegis-G)**  
-- Wiki home: **[link to your wiki Home after publish]**
+
 
