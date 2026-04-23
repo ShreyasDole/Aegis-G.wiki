@@ -1,18 +1,30 @@
 # Objectives & Scope
 
-## Project Objectives 
-- Detect and attribute LLM-generated text with high accuracy.
-- Provide human-readable explainability via token heatmaps.
-- Maintain an immutable cryptographic ledger of detections.
-- Create an intuitive Cyber-Minimalist Dashboard.
+## Project objectives
+- Deliver a **working web application** with login, roles, and protected APIs.  
+- Persist operational data in a **relational DB**; represent relationships in **Neo4j** where enabled.  
+- Provide **detection / scan** endpoints that call a centralized **AI orchestration** layer.  
+- Supply **offline/demo graph** behavior when Neo4j is missing so demos still run.  
+- Containerize services with **Docker Compose** for one-command bring-up.  
+- Document **limitations, ethics, and future work** for academic integrity.
 
-## Scope of the project
-The system evaluates text inputs iteratively through multiple AI detection layers and uses RAG for historical matching.
+## Scope of the project (in scope)
+- Prototype **defensive** workflows: review, graph exploration, scan, policy-assisted AI.  
+- Academic / lab deployment; configuration via **environment variables**.  
+- Integration with **documented** external APIs (e.g. Gemini) when keys are provided.
 
-## Applications / Use Cases
-- Social Media Content Moderation
-- Enterprise Threat Intelligence
-- Cybersecurity Operation Centers (SOCs)
+## Out of scope
+- Production certification, legal attribution claims, or nation-state operational deployment.  
+- Crawling the entire public web or real classified feeds.  
+- Guaranteed detection accuracy or real-world ground truth.
 
-## Expected Outcomes
-A completely demonstrable pipeline ingesting text, rating the AI probability, and explaining why it was flagged.
+## Applications / use cases
+- **Course demo:** walkthrough of auth → dashboard → network graph → sample scan.  
+- **Cyber club / lab:** teaching RBAC, audit, and API design.  
+- **Research scaffold:** swap models, add datasets, plug evaluation harness (see [Future-Scope](Future-Scope)).
+
+## Expected outcomes
+- Runnable **repo + wiki** for professor review.  
+- Clear **architecture narrative** (see [System-Architecture](System-Architecture)).  
+- Honest **results and limitations** (see [Results](Results), [Challenges](Challenges)).
+
