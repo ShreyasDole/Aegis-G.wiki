@@ -4,15 +4,15 @@
 Aegis-G: Omni-Modal Cognitive Defense Grid
 
 ## Team Members
-- Team Member 1 (Roll No, [GitHub](https://github.com/username))
-- Team Member 2 (Roll No, [GitHub](https://github.com/username))
-- Team Member 3 (Roll No, [GitHub](https://github.com/username))
+- Shreyas Dole (2308901, ShreyasDole)
+- Yash Navani (2306873, yashnavani)
+- Prisha Tiwari (2309015, prishat05)
 
 ## Guide / Faculty Name
-(Insert Name)
+Yogesh Haridas Jadhav
 
 ## Project Domain 
-Cybersecurity / AI / Deep Learning
+Cybersecurity 
 
 ## Short Description 
 Aegis-G is an enterprise-grade Cognitive Defense System designed to identify, attribute, and neutralize LLM-driven Malign Information Operations (MIO) at scale. It monitors semantic narratives, topological propagation, and linguistic artifacts to ensure zero-trust compliance.
