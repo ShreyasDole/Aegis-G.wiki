@@ -1,25 +1,34 @@
-Challenges & limitations
+#Challenges & limitations
 
-Architecture & operations
-Split stack: Browser talks to Next on one port and often to FastAPI/WS on another. Wrong INTERNAL_API_URL, Docker vs host networking, or backend not running shows up as failed API calls or WebSocket errors until env and processes are aligned.
-Secrets & config: .env is not in git. Every environment (local, CI, staging) must duplicate keys (DB, Neo4j, JWT, Gemini, optional MCP). Drift between envs causes “works on my machine” issues.
-Neo4j dependency: Graph and some intel flows assume a live Bolt endpoint. Empty DB, schema drift, or connectivity issues force demo/offline paths; behavior differs from a fully seeded graph.
+## 1. System architecture
 
-Security & access
-RBAC surface: Many routes are protected. Missing/expired JWT returns 401/403; public allowlist must stay in sync with new endpoints or the UI will look “broken” while the API is enforcing policy correctly.
-Audit & DB: Audit middleware touches the DB; DB outages can affect request handling depending on how errors are handled.
-AI & cost
-External LLM (e.g. Gemini): Latency, rate limits, and cost scale with traffic. No key or bad key → degraded or failed AI paths; retries and timeouts need tuning per deployment.
-MCP (optional): Extra moving parts (HTTP, auth, tool discovery). Misconfigured MCP env vars should not crash core APIs, but disabled MCP means fewer enrichment paths.
+- The application is split across a **Next.js** frontend and a **FastAPI** backend (and optional workers). The browser depends on correct **environment configuration** (API base URL, internal proxy URL in Docker, WebSocket URL). Misconfiguration appears as failed requests or disconnected live features rather than as a single clear “configuration error” in the UI.
+- **WebSockets** typically connect directly to the API host and port. They do not automatically follow the same path as HTTP reverse proxies unless explicitly configured. Deployments behind TLS terminators or strict corporate proxies require additional setup (e.g. WSS, sticky sessions, allowed upgrade headers).
 
-Frontend & DX
-Server-side proxy: Next must reach the backend URL it’s configured with (e.g. 127.0.0.1:8000 on host vs http://backend:8000 in Compose). Wrong target → proxy errors until fixed.
-WebSockets: Often point straight at the API host/port, not through Next. TLS termination, reverse proxies, and corporate firewalls need explicit WS/WSS rules.
+## 2. Data stores and consistency
 
-Testing & reproducibility
-E2E coverage: Full path (auth → scan → graph → workers) needs stable seeds, DB, and keys; flaky CI is common without containers or fixtures.
-Platform differences: Windows vs Linux paths, line endings, and OneDrive/sync folders can affect tooling and file watchers.
+- **Neo4j** is used for graph-oriented views. If the database is unavailable, empty, or not seeded, the product may fall back to **offline or demo graph data** for usability. That behavior must be distinguished from **live operational intelligence** in any demonstration or report.
+- **Relational storage** (e.g. PostgreSQL or SQLite, per configuration) holds users, audit logs, and related state. Schema migrations and environment-specific URLs must be applied consistently across development, CI, and production-like environments.
 
-Product / research caveats
-Demo vs live data: Demo graphs and fallbacks are for UX continuity, not ground truth; analysts must not treat demo subgraphs as verified intelligence.
-Attribution limits: Stylometry, graph signals, and model outputs are probabilistic; human review and policy still required for high-stakes decisions.
+## 3. Security and governance
+
+- Access is governed by **JWT authentication** and **JSON-defined RBAC**. New API routes must be registered in the authorization and public-route maps; otherwise legitimate users may receive **401/403** responses that can be mistaken for application bugs.
+- **Secrets** (API keys, database passwords, JWT signing keys) are supplied via environment variables and are **not committed** to version control. Reproducing a teammate’s or professor’s environment requires a secure channel for sharing non-public configuration, not only a `git clone`.
+
+## 4. Artificial intelligence and external services
+
+- Optional integrations (e.g. **large language models**, **MCP servers**) introduce **network dependency, latency, quota limits, and cost**. Outages or invalid keys degrade or disable features that depend on them; the core API may still run with reduced capability.
+- Model outputs and graph-derived signals are **assistive**, not authoritative. They do not replace legal, policy, or human judgment for high-stakes decisions (e.g. attribution, enforcement, or public accusations).
+
+## 5. Testing and reproducibility
+
+- End-to-end behavior depends on **multiple services** (API, database, graph DB, optional workers). Without containerized orchestration or documented startup order, local results may differ between machines (e.g. Windows vs Linux, path length, sync folders).
+- Automated tests may mock external AI or graph calls; **passing tests do not imply** full validation of production-scale data or adversarial inputs.
+
+## 6. Scope of this document
+
+This wiki page reflects limitations observed at the **application and integration** level. It does not replace a formal threat model, privacy impact assessment, or penetration test. Those should be performed before any production deployment handling sensitive or classified data.
+
+---
+
+*Maintainers: update this page when the deployment topology, auth model, or critical dependencies change materially.*
