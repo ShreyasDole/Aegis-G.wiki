@@ -8,8 +8,6 @@
 4. **NIST AI Risk Management Framework (AI RMF)** — governance framing for **Map / Measure / Manage**; motivates documentation pages like Challenges and Conclusion.  
 5. **Neo4j Graph Data Science / Cypher documentation** — standard practice for **storing and querying** relationship-rich data in security and fraud use cases.
 
-*[Add 2–3 PDFs your institute expects — title, venue, year, 2–3 lines each — and delete placeholders above if redundant.]*
-
 ## Existing tools / technologies
 - OSINT aggregators, SIEM/SOAR, threat intel platforms, notebook-based ML, graph databases, cloud LLM APIs.
 
