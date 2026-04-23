@@ -6,7 +6,7 @@ Aegis-G: Omni-Modal Cognitive Defense Grid
 ## Team Members
 - Shreyas Dole (2308901, ShreyasDole)
 - Yash Navani (2306873, yashnavani)
-- Prisha Tiwari (2309015, prishat05)
+- Prisha Tiwari (2309015, PrishaTiwari-05)
 
 ## Guide / Faculty Name
 Yogesh Haridas Jadhav
